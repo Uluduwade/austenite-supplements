@@ -2,9 +2,9 @@
 // To show a different photo per flavour, add flavourImg keyed by the exact flavour name (see `flavourImages` below).
 export const CATEGORIES = ['All', 'Protein', 'Performance', 'Wellness', 'Fat Burners', 'Accessories']
 const base = [
-  { id: 'iso-xp', name: 'ISO XP', cat: 'Protein', price: 40000, gbp: 60, size: '1.8kg', flavours: ['Chocolate Dessert', 'Vanilla'], img: '/products/iso-xp.webp', desc: 'Ultra-clean whey isolate for lean muscle recovery.' },
+  { id: 'iso-xp', name: 'ISO XP', cat: 'Protein', price: 40000, gbp: 80, size: '1.8kg', flavours: ['Chocolate Dessert', 'Vanilla'], img: '/products/iso-xp.webp', desc: 'Ultra-clean whey isolate for lean muscle recovery.' },
   { id: 'essential-protein', name: 'Essential Protein', cat: 'Protein', price: 25000, gbp: 30, size: '1.6kg', flavours: ['Double Chocolate'], img: '/products/essential-protein.webp', desc: 'Complete everyday protein with 22g per serving.' },
-  { id: 'critical-whey', name: 'Critical Whey', cat: 'Protein', price: 28000, gbp: 40, size: '2kg', flavours: ['White Choc Pistachio', 'Chocolate', 'Vanilla'], outOfStock: true,outOfStockFlavours: ['White Choc Pistachio'], img: '/products/critical-whey.webp', desc: 'Premium whey protein blend with a serious flavour hit.' },
+  { id: 'critical-whey', name: 'Critical Whey', cat: 'Protein', price: 28000, gbp: 62, size: '2kg', flavours: ['White Choc Pistachio', 'Chocolate', 'Vanilla'], outOfStock: true,outOfStockFlavours: ['White Choc Pistachio'], img: '/products/critical-whey.webp', desc: 'Premium whey protein blend with a serious flavour hit.' },
   { id: 'critical-mass', name: 'Critical Mass', cat: 'Protein', price: 28000, gbp: 50, size: '6kg', flavours: ['Chocolate'], img: '/products/critical-mass.webp', outOfStock: true, desc: 'High calorie mass gainer for hard gainers building size.' },
   { id: 'test-x', name: 'TEST X', cat: 'Performance', price: 12000, gbp: 21, size: '120 capsules', flavours: [], img: '/products/test-x.webp', desc: 'Capsule support for strength and training drive.' },
   { id: 'creatine-hydration', name: 'Creatine + Hydration', cat: 'Performance', price: 10000, size: '30 servings', flavours: [''], img: '/products/creatine-hydration.webp', outOfStock: true, desc: 'Creatine with added hydration support for harder sessions.' },
@@ -23,8 +23,9 @@ const base = [
   { id: 'omega-3', name: 'Omega 3', cat: 'Wellness', price: 7000, gbp:11, size: '100 capsules', flavours: [], img: '/products/omega-3.webp', desc: 'Daily fish oil for heart, joints and recovery.' },
   { id: 'collagen', name: 'Collagen Peptide', cat: 'Wellness', price: 10000, gbp: 24.95, size: '300g', flavours: [], img: '/products/collagen.webp', desc: 'Collagen support for skin, joints and connective tissue.' }, 
   { id: 'multivitamin', name: 'Multivitamin Complex', cat: 'Wellness', price: 5500, gbp: 9.99, size: '90 capsules', flavours: [], img: '/products/multivitamin.png', desc: 'A convenient daily blend of vitamins and minerals for everyday wellness.' }, 
-  { id: 'vitamin-d3', name: 'Vitamin D3 & Vitamin K2', cat: 'Wellness', price: 6500, gbp: 9.99, size: '90 capsules', flavours: [], img: '/products/vitamin-d3.png', desc: 'Vitamin D3 and K2 support for bones, immunity and calcium metabolism.' }, 
-  { id: 'beef-xp', name: 'Beef XP', cat: 'Protein', price: 28000, gbp: 24.95, size: '60 servings', flavours: ['Strawberry & Raspberry'], img: '/products/beef-xp.png',outOfStock: true, desc: 'Beef-based protein powder for a convenient daily protein top-up.' }, 
+  { id: 'vitamin-d3-k2', name: 'Vitamin D3 & K2', cat: 'Wellness', price: 6500, gbp: 11.95, size: '60 capsules', flavours: [], img: '/products/vitamin-d3.png', desc: 'High-strength vitamin D3 and K2 support for bones, muscles and immunity.' }, 
+  { id: 'vitamin-d3', name: 'Vitamin D3', cat: 'Wellness', price: 6500, gbp: 11.95, size: '90 capsules', flavours: [], img: '/products/vitamin-d3-only.png', desc: 'High-strength vitamin D3 support for immune, bone and muscle function.' }, 
+  { id: 'beef-xp', name: 'Beef XP', cat: 'Protein', price: 28000, gbp: 24.95, size: '60 servings', flavours: ['Strawberry & Raspberry', 'Millions Blackcurrant', 'Citrus Twist'], img: '/products/beef-xp.png',outOfStock: false, outOfStockFlavours: ['Strawberry & Raspberry', 'Millions Blackcurrant'], desc: 'Beef-based protein powder for a convenient daily protein top-up.' }, 
 ]
 // Richer copy shown in the product popup: desc (short pitch), about (longer paragraph),
 // highlights (key benefits), use (how to take it), who (best suited for), tip (small extra note).
@@ -192,13 +193,21 @@ const details = {
     who: 'Adults looking for simple daily nutritional support.',
     tip: 'A multivitamin complements a varied diet; it is not a replacement for one.',
   },
-  'vitamin-d3': {
-    desc: 'Vitamin D3 and K2 support for bones, immunity and calcium metabolism.',
-    about: 'Vitamin D3 & Vitamin K2 brings two complementary nutrients together in one convenient capsule. Vitamin D contributes to normal immune function and helps maintain normal bones, while vitamin K contributes to the maintenance of normal bones and normal blood clotting.',
-    highlights: ['Vitamin D3 and vitamin K2 in one formula', 'Supports normal immune function', 'Supports the maintenance of normal bones', '90 capsules per pack'],
-    use: 'Take as directed on the label with water and a meal. Do not exceed the recommended amount.',
+  'vitamin-d3-k2': {
+    desc: 'High-strength vitamin D3 and K2 support for bones, muscles and immunity.',
+    about: 'Vitamin D3 & K2 combines two complementary nutrients in one vegetarian capsule. Each serving provides high-strength vitamin D3 alongside vitamin K2 to support normal immune function, bones, muscles and calcium metabolism.',
+    highlights: ['Vitamin D3 and vitamin K2 in one formula', '100µg (4000 IU) vitamin D3 per serving', 'Supports normal immune and bone function', '60 capsules, 60 servings'],
+    use: 'Take one serving daily with food. Do not exceed the recommended amount.',
     who: 'Adults wanting convenient daily vitamin D3 and K2 support.',
     tip: 'If you take anticoagulants, are pregnant or have a medical condition, check with your doctor before using vitamin K2 supplements.',
+  },
+  'vitamin-d3': {
+    desc: 'High-strength vitamin D3 support for immune, bone and muscle function.',
+    about: 'Vitamin D3 Capsules provide a convenient daily source of vitamin D3 in vegetarian capsules. The formula is designed to support normal immune system function and the maintenance of normal bones and muscles.',
+    highlights: ['Vitamin D3 in a convenient capsule', 'Supports normal immune function', 'Supports normal bone and muscle function', '90 capsules, 90 servings'],
+    use: 'Take one capsule daily with food. Do not exceed the recommended amount.',
+    who: 'Adults wanting a simple daily vitamin D3 supplement.',
+    tip: 'This product is vegetarian and Halal certified. Supplements should complement a varied, balanced diet.',
   },
   'beef-xp': {
     desc: 'Beef-based protein powder for a convenient daily protein top-up.',
@@ -237,6 +246,11 @@ const flavourImages = {
   'an-stainless-steel-flask': {
     Blue: '/products/an-flask-blue.png',
     White: '/products/an-flask-white.png',
+  },
+  'beef-xp': {
+    'Strawberry & Raspberry': '/products/beef-xp.png',
+    'Millions Blackcurrant': '/products/beef-xp-millions-blackcurrant.png',
+    'Citrus Twist': '/products/beef-xp-citrus-twist.png',
   },
 }
 export function isFlavourOutOfStock(product, flavour) {
