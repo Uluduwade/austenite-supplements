@@ -9,7 +9,15 @@ export default function Shop() {
   const [cat, setCat] = useState(() => (CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'All'))
   const [sort, setSort] = useState('default')
   const q = (params.get('q') || '').trim().toLowerCase()
-  let items = products.filter((p) => cat === 'All' || p.cat === cat)
+  let items = products.filter((p) => {
+    if (p.id === 'creatine-effervescent-tropical' && code !== 'GBP') return false
+    if (p.id === 'abe-shaker-700ml' && code !== 'GBP') return false
+    if (code === 'GBP' && p.cat === 'Protein' && p.id !== 'critical-whey') return false
+    return cat === 'All' || p.cat === cat
+  })
+  if (code === 'GBP') {
+    items = items.map((p) => p.id === 'critical-whey' ? { ...p, outOfStock: false } : p)
+  }
   if (q) items = items.filter((p) => [p.name, p.cat, p.size, p.desc, ...p.flavours].join(' ').toLowerCase().includes(q))
   if (sort === 'price') items = [...items].sort((a, b) => productPrice(a, code) - productPrice(b, code))
   if (sort === 'name') items = [...items].sort((a, b) => a.name.localeCompare(b.name))

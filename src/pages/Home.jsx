@@ -75,13 +75,15 @@ export default function Home() {
       </section>
       <section className="sec">
         <h2>Best sellers</h2>
-        <ProductGrid items={products.filter((p) => ['creatine-50', 'critical-whey', 'abe', 'unflavoured-250', 'critical-mass'].includes(p.id))} />
+        <ProductGrid items={products
+          .filter((p) => ['creatine-50', 'critical-whey', 'abe', 'unflavoured-250', 'critical-mass'].includes(p.id))
+          .map((p) => code === 'GBP' && p.id === 'critical-whey' ? { ...p, outOfStock: false } : p)} />
         <Link className="btn ghost more" to="/shop">View all products</Link>
       </section>
       <section className="sec">
         <p className="section-kicker">Accessories</p>
         <h2>Train equipped</h2>
-        <ProductGrid items={products.filter((p) => p.cat === 'Accessories')} />
+        <ProductGrid items={products.filter((p) => p.cat === 'Accessories' && (code === 'GBP' || p.id !== 'abe-shaker-700ml'))} />
         <Link className="btn ghost more" to="/shop?cat=Accessories">Shop accessories</Link>
       </section>
       <section className="sec">
