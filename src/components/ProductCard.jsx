@@ -72,6 +72,8 @@ export default function ProductCard({ p, onOpen }) {
         <meta itemProp="price" content={String(productPrice(p, code))} />
         <meta itemProp="availability" content={`https://schema.org/${p.outOfStock ? 'OutOfStock' : p.soon ? 'PreOrder' : 'InStock'}`} />
         <meta itemProp="url" content={`https://austenitesupplements.uk/shop#${p.id}`} />
+        {p.originalPrice && code === 'LKR' && <span className="offer-label">Offer</span>}
+        {p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice, code)}</del>}
         <span>{formatPrice(productPrice(p, code), code)}</span>
       </p>
       {!p.soon && !p.outOfStock && firstAvailableFlavour !== undefined && <button type="button" className="card-add" onClick={(event) => { event.stopPropagation(); addItem(p.id, firstAvailableFlavour, 1); setAdded(true); openCart(); setTimeout(() => setAdded(false), 1200) }}><ShoppingCart size={15} aria-hidden="true" /> {added ? 'Added' : 'Add to cart'}</button>}
@@ -82,7 +84,7 @@ export default function ProductCard({ p, onOpen }) {
           <p>{p.desc}</p>
           {p.size && <p className="muted">Pack: {p.size}</p>}
           {p.flavours.length > 0 && <p className="muted">{p.flavours.length} {optionName}{p.flavours.length > 1 ? 's' : ''}: {p.flavours.join(', ')}</p>}
-          <b className="price">{formatPrice(productPrice(p, code), code)}</b>
+          <b className="price">{p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice, code)}</del>}{formatPrice(productPrice(p, code), code)}</b>
         </div>,
         document.body
       )}

@@ -69,7 +69,7 @@ export default function ProductModal({ p, onClose }) {
           )}
           <div className="qty">
             <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity">-</button><span>{qty}</span><button onClick={() => setQty(qty + 1)} aria-label="Increase quantity">+</button>
-            <b className="price">{formatPrice(productPrice(p, code) * qty, code)}</b>
+            <b className="price">{p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice * qty, code)}</del>}{formatPrice(productPrice(p, code) * qty, code)}</b>
           </div>
           {!unavailable && (
             <>

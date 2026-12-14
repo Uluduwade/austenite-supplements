@@ -17,7 +17,7 @@ const base = [
   { id: 'amino-fuel', name: 'Amino Fuel', cat: 'Performance', price: 10500, size: '30 servings', flavours: [], img: '/products/amino-fuel.webp', desc: 'Intra-workout amino acids to keep you fuelled.' },
   { id: 'abe', name: 'ABE Pre Workout', cat: 'Performance', price: 10000, gbp:  19, size: '30 servings', flavours: ['Icy Blue', 'Cherry Cola', 'Twisted Citrus', 'Candy Icy Blast', 'Bubblegum Crush', 'Strawberry Mojito', 'White'], img: '/products/abe-icy-blue.webp', desc: 'Pre-workout for energy, focus and drive in five bold flavours.' },
   { id: 'unflavoured-500', name: 'Creatine Monohydrate unflavoured 100 servings', cat: 'Performance', price: 12500, gbp: 29.95, size: '500g, 100 servings', flavours: ['Unflavoured'], img: '/products/unflavoured-500.webp',desc: 'Pure, unflavoured, mixes into anything.' },
-  { id: 'unflavoured-250', name: 'Creatine Monohydrate unflavoured', cat: 'Performance', price: 7500, gbp: 12, size: '250g, 50 servings', flavours: ['Unflavoured'], img: '/products/unflavoured-250.webp',desc: 'The smaller pack of our unflavoured powder.' },
+  { id: 'unflavoured-250', name: 'Creatine Monohydrate unflavoured', cat: 'Performance', price: 7000, originalPrice: 7500, gbp: 12, size: '250g, 50 servings', flavours: ['Unflavoured'], img: '/products/unflavoured-250.webp',desc: 'The smaller pack of our unflavoured powder.' },
   { id: 'shred-x', name: 'Shred X Fat Burner', cat: 'Fat Burners', price: 9500, size: '90 capsules', flavours: [], img: '/products/shred-x.webp', desc: 'Thermogenic capsules to support your cut.' },
   { id: 'zma', name: 'Zinc, Magnesium & Vitamin B6 (ZMA)', cat: 'Wellness', price: 9000, gbp: 15, size: '90 capsules', flavours: [], img: '/products/zma.webp', desc: 'ZMA capsules with ashwagandha for sleep quality, stress and recovery.' },
   { id: 'ashwagandha-ksm-66', name: 'Ashwagandha KSM-66 Capsules', cat: 'Wellness', price: 7500, gbp: 15.95, size: '60 capsules, 30-day supply', flavours: [], img: '/products/ashwagandha-ksm-66.webp', desc: 'KSM-66 ashwagandha root extract with 300mg per capsule and 600mg per recommended daily intake.' },
@@ -28,6 +28,7 @@ const base = [
   { id: 'vitamin-d3-k2', name: 'Vitamin D3 & K2', cat: 'Wellness', price: 6500, gbp: 11.95, size: '60 capsules', flavours: [], img: '/products/vitamin-d3.png', desc: 'High-strength vitamin D3 and K2 support for bones, muscles and immunity.' }, 
   { id: 'vitamin-d3', name: 'Vitamin D3', cat: 'Wellness', price: 6500, gbp: 11.95, size: '90 capsules', flavours: [], img: '/products/vitamin-d3-only.png', desc: 'High-strength vitamin D3 support for immune, bone and muscle function.' }, 
   { id: 'beef-xp', name: 'Beef XP', cat: 'Protein', price: 28000, gbp: 24.95, size: '60 servings', flavours: ['Strawberry & Raspberry', 'Millions Blackcurrant', 'Citrus Twist'], img: '/products/beef-xp.png',outOfStock: false, outOfStockFlavours: ['Strawberry & Raspberry', 'Millions Blackcurrant'], desc: 'Beef-based protein powder for a convenient daily protein top-up.' }, 
+  { id: 'l-carnitine-liquid-3000-green-tea', name: 'L-Carnitine Liquid 3000 with Green Tea', cat: 'Fat Burners', price: 10500, size: '32 servings', flavours: ['Blue Raspberry'], img: '/products/l-carnitine-liquid-3000-green-tea.webp', desc: 'Liquid L-Carnitine 3000 with green tea extract, vitamin C and a refreshing Blue Raspberry flavour.' },
 ]
 // Richer copy shown in the product popup: desc (short pitch), about (longer paragraph),
 // highlights (key benefits), use (how to take it), who (best suited for), tip (small extra note).
@@ -233,6 +234,14 @@ const details = {
     use: 'Mix one serving with water or milk after training, between meals or whenever you need extra protein. Follow the serving size on the label.',
     who: 'Anyone looking for a non-dairy alternative to whey protein or an extra daily protein source.',
     tip: 'Check the label for the protein amount and serving size, and use it alongside a balanced diet.',
+  },
+  'l-carnitine-liquid-3000-green-tea': {
+    desc: 'Liquid L-Carnitine 3000 with green tea extract, vitamin C and Blue Raspberry flavour.',
+    about: 'Applied Nutrition Liquid L-Carnitine 3000 combines 3000mg of L-Carnitine with green tea extract and added vitamin C in a convenient liquid format. The bottle provides 32 servings and has a Blue Raspberry flavour.',
+    highlights: ['3000mg L-Carnitine per serving', 'Added green tea extract', 'Added vitamin C', '32 servings per bottle', 'Blue Raspberry flavour'],
+    use: 'Take one serving as directed on the label. Do not exceed the recommended serving.',
+    who: 'Adults looking for a convenient liquid L-Carnitine supplement to fit into an active lifestyle.',
+    tip: 'Use alongside a varied, balanced diet and an active lifestyle. Check the label for the full ingredient list before use.',
   },
 }
 // Per-flavour photos, e.g. abe: { 'Icy Blue': '/products/abe-icy-blue.webp' }. Flavours not listed use the main img.
