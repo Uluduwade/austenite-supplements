@@ -3,13 +3,17 @@ import { useSearchParams } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid.jsx'
 import { products, CATEGORIES } from '../data/products.js'
 import { productPrice, useCurrency } from '../currency.js'
+import { useContext } from 'react'
+import { ProductSettingsContext } from '../data/productSettings.js'
+import { applyProductOverrides } from '../data/productOverrides.js'
 export default function Shop() {
   const { code } = useCurrency()
+  const overrides = useContext(ProductSettingsContext)
   const [params, setParams] = useSearchParams()
   const [cat, setCat] = useState(() => (CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'All'))
   const [sort, setSort] = useState('default')
   const q = (params.get('q') || '').trim().toLowerCase()
-  let items = products.filter((p) => {
+  let items = applyProductOverrides(products, overrides, code).filter((p) => {
     if (p.id === 'creatine-effervescent-tropical' && code !== 'GBP') return false
     if (p.id === 'abe-shaker-700ml' && code !== 'GBP') return false
     if (code === 'GBP' && p.cat === 'Protein' && p.id !== 'critical-whey') return false

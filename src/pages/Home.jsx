@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid.jsx'
 import Tub from '../components/Tub.jsx'
 import { Dumbbell, Zap, Leaf, Flame, ShoppingBag, ShieldCheck, Plane, MessageCircle, BadgeCheck, MousePointerClick, PackageCheck } from 'lucide-react'
 import { products } from '../data/products.js'
 import { useCurrency } from '../currency.js'
+import { ProductSettingsContext } from '../data/productSettings.js'
+import { applyProductOverrides } from '../data/productOverrides.js'
 
 const goals = [
   ['Protein', 'Build and recover', Dumbbell],
@@ -37,6 +39,8 @@ function Count({ to, suffix = '' }) {
 export default function Home() {
   const [i, setI] = useState(0)
   const { code } = useCurrency()
+  const overrides = useContext(ProductSettingsContext)
+  const visibleProducts = applyProductOverrides(products, overrides, code)
   useEffect(() => { const t = setInterval(() => setI((x) => (x + 1) % hero.length), 3000); return () => clearInterval(t) }, [])
   return (
     <>
@@ -59,7 +63,7 @@ export default function Home() {
           <div className="dots">{hero.map((p, n) => <button key={p.id} className={n === i ? 'on' : ''} onClick={() => setI(n)} aria-label={'Show ' + p.name} />)}</div>
         </div>
       </section>
-      <div className="marquee"><div>{[...products, ...products].map((p, n) => <span key={n}>{p.name}</span>)}</div></div>
+      <div className="marquee"><div>{[...visibleProducts, ...visibleProducts].map((p, n) => <span key={n}>{p.name}</span>)}</div></div>
       <section className="sec">
         <p className="section-kicker">Shop by goal</p>
         <h2>Find your fuel</h2>
@@ -75,7 +79,7 @@ export default function Home() {
       </section>
       <section className="sec">
         <h2>Best sellers</h2>
-        <ProductGrid items={products
+        <ProductGrid items={visibleProducts
           .filter((p) => ['creatine-50', 'critical-whey', 'abe', 'unflavoured-250', 'critical-mass'].includes(p.id))
           .map((p) => code === 'GBP' && p.id === 'critical-whey' ? { ...p, outOfStock: false } : p)} />
         <Link className="btn ghost more" to="/shop">View all products</Link>
@@ -83,7 +87,7 @@ export default function Home() {
       <section className="sec">
         <p className="section-kicker">Accessories</p>
         <h2>Train equipped</h2>
-        <ProductGrid items={products.filter((p) => p.cat === 'Accessories' && (code === 'GBP' || p.id !== 'abe-shaker-700ml'))} />
+        <ProductGrid items={visibleProducts.filter((p) => p.cat === 'Accessories' && (code === 'GBP' || p.id !== 'abe-shaker-700ml'))} />
         <Link className="btn ghost more" to="/shop?cat=Accessories">Shop accessories</Link>
       </section>
       <section className="sec">
@@ -106,7 +110,7 @@ export default function Home() {
       </section>
       <section className="stats">
         <div><Count to={100} suffix="%" /><p>Original, UK imported</p></div>
-        <div><Count to={products.length} /><p>Products in stock</p></div>
+        <div><Count to={visibleProducts.length} /><p>Products in stock</p></div>
         <div><Count to={24} suffix="h" /><p>Order replies</p></div>
       </section>
     </>

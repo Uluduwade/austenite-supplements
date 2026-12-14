@@ -4,6 +4,8 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'
 import { CURRENCIES, CurrencyContext } from './currency.js'
 import { CartProvider } from './cart.js'
+import { fetchProductOverrides } from './data/productOverrides.js'
+import { ProductSettingsContext } from './data/productSettings.js'
 import './styles.css'
 
 function CurrencyProvider({ children }) {
@@ -45,6 +47,12 @@ function CurrencyProvider({ children }) {
   return <CurrencyContext.Provider value={value}>{children}</CurrencyContext.Provider>
 }
 
+function ProductSettingsProvider({ children }) {
+  const [overrides, setOverrides] = useState([])
+  useEffect(() => { fetchProductOverrides().then(setOverrides) }, [])
+  return <ProductSettingsContext.Provider value={overrides}>{children}</ProductSettingsContext.Provider>
+}
+
 createRoot(document.getElementById('root')).render(
-  <BrowserRouter><CurrencyProvider><CartProvider><App /></CartProvider></CurrencyProvider></BrowserRouter>
+  <BrowserRouter><CurrencyProvider><ProductSettingsProvider><CartProvider><App /></CartProvider></ProductSettingsProvider></CurrencyProvider></BrowserRouter>
 )

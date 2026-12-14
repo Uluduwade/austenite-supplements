@@ -14,6 +14,7 @@ import CartDrawer from './components/CartDrawer.jsx'
 import SEO from './components/SEO.jsx'
 import { products } from './data/products.js'
 import { Analytics } from '@vercel/analytics/react'
+import Admin from './pages/Admin.jsx'
 
 export default function App() {
   const { pathname } = useLocation()
@@ -83,6 +84,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/manage" element={<Admin />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>
