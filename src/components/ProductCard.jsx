@@ -74,7 +74,7 @@ export default function ProductCard({ p, onOpen }) {
         <meta itemProp="url" content={`https://austenitesupplements.uk/shop#${p.id}`} />
         {p.originalPrice && code === 'LKR' && <span className="offer-label">Offer</span>}
         {p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice, code)}</del>}
-        <span>{formatPrice(productPrice(p, code), code)}</span>
+        <span className="current-price">{formatPrice(productPrice(p, code), code)}</span>
       </p>
       {!p.soon && !p.outOfStock && firstAvailableFlavour !== undefined && <button type="button" className="card-add" onClick={(event) => { event.stopPropagation(); addItem(p.id, firstAvailableFlavour, 1); setAdded(true); openCart(); setTimeout(() => setAdded(false), 1200) }}><ShoppingCart size={15} aria-hidden="true" /> {added ? 'Added' : 'Add to cart'}</button>}
       {pop && createPortal(
