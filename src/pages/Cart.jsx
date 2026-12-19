@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom'
 import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react'
 import { CONTACT } from '../config.js'
 import { useCart } from '../cart.js'
-import { formatPrice, productPrice, useCurrency } from '../currency.js'
-import { products } from '../data/products.js'
+import { formatPrice, productTotal, useCurrency } from '../currency.js'
+import { products, isUnavailableInCurrency, isFlavourUnavailableInCurrency } from '../data/products.js'
 import Tub from '../components/Tub.jsx'
 
 export default function Cart() {
@@ -15,13 +15,15 @@ export default function Cart() {
   const cartItems = items
     .map((item) => ({ ...item, product: productById.get(item.productId) }))
     .filter((item) => item.product)
-  const total = cartItems.reduce((sum, item) => sum + productPrice(item.product, code) * item.quantity, 0)
+  const hasUnavailableItems = cartItems.some(({ product, flavour }) => isUnavailableInCurrency(product, code) || isFlavourUnavailableInCurrency(product, flavour, code))
+  const total = cartItems.reduce((sum, item) => sum + productTotal(item.product, item.quantity, code), 0)
 
   const submitOrder = (event) => {
     event.preventDefault()
+    if (hasUnavailableItems) return
     const orderLines = cartItems.map(({ product, flavour, quantity }) => {
       const variant = [product.size, flavour].filter(Boolean).join(' · ')
-      return `• ${product.name}${variant ? ` (${variant})` : ''} x ${quantity} — ${formatPrice(productPrice(product, code) * quantity, code)}`
+      return `• ${product.name}${variant ? ` (${variant})` : ''} x ${quantity} — ${formatPrice(productTotal(product, quantity, code), code)}`
     })
     const message = [
       'Hi Austenite, I would like to place an order:',
@@ -61,7 +63,8 @@ export default function Cart() {
               <div className="cart-item-info">
                 <h2>{product.name}</h2>
                 <p className="muted">{[product.size, flavour].filter(Boolean).join(' · ')}</p>
-                <strong className="price">{formatPrice(productPrice(product, code) * quantity, code)}</strong>
+                <strong className="price">{formatPrice(productTotal(product, quantity, code), code)}</strong>
+                {(isUnavailableInCurrency(product, code) || isFlavourUnavailableInCurrency(product, flavour, code)) && <p className="muted">Unavailable in GBP. Remove this item to check out.</p>}
                 <div className="cart-item-actions">
                   <div className="qty cart-qty" aria-label={`Quantity for ${product.name}`}>
                     <button type="button" aria-label={`Decrease ${product.name} quantity`} onClick={() => updateQuantity(product.id, flavour, Math.max(1, quantity - 1))}><Minus size={15} /></button>
@@ -96,7 +99,7 @@ export default function Cart() {
               Delivery address
               <textarea autoComplete="street-address" rows="3" required value={delivery.address} onChange={(event) => setDelivery({ ...delivery, address: event.target.value })} />
             </label>
-            <button type="submit" className="btn cart-submit"><ShoppingCart size={18} aria-hidden="true" /> Send order on WhatsApp</button>
+            <button type="submit" className="btn cart-submit" disabled={hasUnavailableItems}><ShoppingCart size={18} aria-hidden="true" /> Send order on WhatsApp</button>
             <p className="cart-confirm-note">Your order is only confirmed after our team replies.</p>
           </form>
         </aside>

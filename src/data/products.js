@@ -6,19 +6,19 @@ const base = [
   { id: 'essential-protein', name: 'Essential Protein', cat: 'Protein', price: 25000, gbp: 30, size: '1.6kg', flavours: ['Double Chocolate'], img: '/products/essential-protein.webp', desc: 'Complete everyday protein with 22g per serving.' },
   { id: 'critical-whey', name: 'Critical Whey', cat: 'Protein', price: 28000, gbp: 62, size: '2kg', flavours: ['White Choc Pistachio', 'Chocolate', 'Vanilla'], outOfStock: true,outOfStockFlavours: ['White Choc Pistachio'], img: '/products/critical-whey.webp', desc: 'Premium whey protein blend with a serious flavour hit.' },
   { id: 'critical-mass', name: 'Critical Mass', cat: 'Protein', price: 28000, gbp: 50, size: '6kg', flavours: ['Chocolate'], img: '/products/critical-mass.webp', outOfStock: true, desc: 'High calorie mass gainer for hard gainers building size.' },
-  { id: 'test-x', name: 'TEST X', cat: 'Performance', price: 12000, gbp: 21, size: '120 capsules', flavours: [], img: '/products/test-x.webp', desc: 'Capsule support for strength and training drive.' },
+  { id: 'test-x', name: 'TEST X', unavailableCurrencies: ['GBP'], cat: 'Performance', price: 12000, gbp: 21, size: '120 capsules', flavours: [], img: '/products/test-x.webp', desc: 'Capsule support for strength and training drive.' },
   { id: 'creatine-hydration', name: 'Creatine + Hydration', cat: 'Performance', price: 10000, size: '30 servings', flavours: [''], img: '/products/creatine-hydration.webp', outOfStock: true, desc: 'Creatine with added hydration support for harder sessions.' },
   { id: 'creatine-50', name: 'Creatine', cat: 'Performance', price: 8000, gbp: 10, size: '50 servings', flavours: ['Strawberry & Raspberry', 'Icy Blue Razz', 'Apple & Cherry'], img: '/products/creatine-50.webp', desc: 'Classic creatine for power and repeat performance.' },
   { id: 'creatine-effervescent-tropical', name: 'Creatine Monohydrate Effervescent Tablets', cat: 'Performance', price: 0, gbp: 4, size: '1 tube, 72 tablets', flavours: ['Tropical'], img: '/products/creatine-effervescent-tropical.png', desc: 'Refreshing effervescent creatine tablets with 3g of creatine per serving.' },
-  { id: 'bodyfuel-creatine-gummies', name: 'BodyFuel™ Creatine Gummies', cat: 'Performance', price: 3500, size: '200g', flavours: ['Berry Blast', 'Cola'], img: '/products/bodyfuel-creatine-gummies-cola.png', desc: 'Convenient creatine gummies delivering 3g of creatine monohydrate per serving.' },
+  { id: 'bodyfuel-creatine-gummies', name: 'BodyFuel™ Creatine Gummies', cat: 'Performance', price: 3500, bundle: { quantity: 2, price: 5900 }, size: '200g', flavours: ['Cola'], img: '/products/bodyfuel-creatine-gummies-cola.png', desc: 'Convenient creatine gummies delivering 3g of creatine monohydrate per serving.' },
   { id: 'abe-shaker-400ml', name: 'ABE Shaker', cat: 'Accessories', price: 1500, size: '400ml', flavours: [], img: '/products/abe-shaker-400ml.webp', desc: 'Compact Applied Nutrition shaker with a leak-proof design for smooth shakes.' },
   { id: 'abe-shaker-700ml', name: 'ABE Shaker', cat: 'Accessories', price: 0, gbp: 4, size: '700ml', flavours: [], img: '/products/abe-shaker-700ml.webp', desc: '700ml Applied Nutrition shaker with a mesh grill and leak-proof lid.' },
   { id: 'an-stainless-steel-flask', name: 'AN Stainless Steel Flask', cat: 'Accessories', price: 1800, gbp: 6, size: '500ml', flavours: ['Blue', 'White'], img: '/products/an-flask-blue.png', optionLabel: 'Color', desc: '500ml Applied Nutrition stainless steel flask with Blue and White options.' },
-  { id: 'amino-fuel', name: 'Amino Fuel', cat: 'Performance', price: 10500, size: '30 servings', flavours: [], img: '/products/amino-fuel.webp', desc: 'Intra-workout amino acids to keep you fuelled.' },
-  { id: 'abe', name: 'ABE Pre Workout', cat: 'Performance', price: 10000, gbp:  19, size: '30 servings', flavours: ['Icy Blue', 'Cherry Cola', 'Twisted Citrus', 'Candy Icy Blast', 'Bubblegum Crush', 'Strawberry Mojito', 'White'], img: '/products/abe-icy-blue.webp', desc: 'Pre-workout for energy, focus and drive in five bold flavours.' },
+  { id: 'amino-fuel', name: 'Amino Fuel', unavailableCurrencies: ['GBP'], cat: 'Performance', price: 10500, size: '30 servings', flavours: [], img: '/products/amino-fuel.webp', desc: 'Intra-workout amino acids to keep you fuelled.' },
+  { id: 'abe', name: 'ABE Pre Workout', availableFlavoursByCurrency: { GBP: ['Candy Icy Blast'] }, cat: 'Performance', price: 10000, gbp:  19, size: '30 servings', flavours: ['Icy Blue', 'Cherry Cola', 'Twisted Citrus', 'Candy Icy Blast', 'Bubblegum Crush', 'Strawberry Mojito', 'White'], img: '/products/abe-icy-blue.webp', desc: 'Pre-workout for energy, focus and drive in five bold flavours.' },
   { id: 'unflavoured-500', name: 'Creatine Monohydrate unflavoured 100 servings', cat: 'Performance', price: 12500, gbp: 29.95, size: '500g, 100 servings', flavours: ['Unflavoured'], img: '/products/unflavoured-500.webp',desc: 'Pure, unflavoured, mixes into anything.' },
   { id: 'unflavoured-250', name: 'Creatine Monohydrate unflavoured', cat: 'Performance', price: 7000, originalPrice: 7500, gbp: 12, size: '250g, 50 servings', flavours: ['Unflavoured'], img: '/products/unflavoured-250.webp',desc: 'The smaller pack of our unflavoured powder.' },
-  { id: 'shred-x', name: 'Shred X Fat Burner', cat: 'Fat Burners', price: 9500, size: '90 capsules', flavours: [], img: '/products/shred-x.webp', desc: 'Thermogenic capsules to support your cut.' },
+  { id: 'shred-x', name: 'Shred X Fat Burner', unavailableCurrencies: ['GBP'], cat: 'Fat Burners', price: 9500, size: '90 capsules', flavours: [], img: '/products/shred-x.webp', desc: 'Thermogenic capsules to support your cut.' },
   { id: 'zma', name: 'Zinc, Magnesium & Vitamin B6 (ZMA)', cat: 'Wellness', price: 9000, gbp: 15, size: '90 capsules', flavours: [], img: '/products/zma.webp', desc: 'ZMA capsules with ashwagandha for sleep quality, stress and recovery.' },
   { id: 'ashwagandha-ksm-66', name: 'Ashwagandha KSM-66 Capsules', cat: 'Wellness', price: 7500, gbp: 15.95, size: '60 capsules, 30-day supply', flavours: [], img: '/products/ashwagandha-ksm-66.webp', desc: 'KSM-66 ashwagandha root extract with 300mg per capsule and 600mg per recommended daily intake.' },
   { id: 'shilajit', name: 'Shilajit', cat: 'Wellness', price: 7500, size: '90 capsules', flavours: [], img: '/products/shilajit.webp', desc: 'Traditional mineral-rich resin in easy capsules.' },
@@ -279,8 +279,17 @@ const flavourImages = {
     'Citrus Twist': '/products/beef-xp-citrus-twist.png',
   },
 }
-export function isFlavourOutOfStock(product, flavour) {
-  return Boolean(product.outOfStock || product.outOfStockFlavours?.includes(flavour))
+export function isUnavailableInCurrency(product, currencyCode) {
+  return Boolean(product.unavailableCurrencies?.includes(currencyCode))
+}
+
+export function isFlavourUnavailableInCurrency(product, flavour, currencyCode) {
+  const available = product.availableFlavoursByCurrency?.[currencyCode]
+  return Boolean(available && !available.includes(flavour))
+}
+
+export function isFlavourOutOfStock(product, flavour, currencyCode) {
+  return Boolean(product.outOfStock || product.outOfStockFlavours?.includes(flavour) || isFlavourUnavailableInCurrency(product, flavour, currencyCode))
 }
 
 export const products = base.map((p) => ({ ...p, ...details[p.id], flavourImg: flavourImages[p.id] }))

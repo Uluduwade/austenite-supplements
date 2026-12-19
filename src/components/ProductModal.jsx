@@ -3,15 +3,15 @@ import { createPortal } from 'react-dom'
 import { Check, ShieldCheck, Plane, Utensils, Users, Lightbulb, MessageCircle, ShoppingCart, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Tub from './Tub.jsx'
-import { formatPrice, productPrice, useCurrency } from '../currency.js'
+import { formatPrice, productTotal, useCurrency } from '../currency.js'
 import { CONTACT } from '../config.js'
 import { useCart } from '../cart.js'
-import { isFlavourOutOfStock } from '../data/products.js'
+import { isFlavourOutOfStock, isUnavailableInCurrency } from '../data/products.js'
 export default function ProductModal({ p, onClose }) {
-  const [flavour, setFlavour] = useState(() => p.flavours.find((item) => !isFlavourOutOfStock(p, item)) || p.flavours[0] || '')
+  const { code } = useCurrency()
+  const [flavour, setFlavour] = useState(() => p.flavours.find((item) => !isFlavourOutOfStock(p, item, code)) || p.flavours[0] || '')
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
-  const { code } = useCurrency()
   const { addItem, openCart } = useCart()
   useEffect(() => {
     const k = (e) => e.key === 'Escape' && onClose()
@@ -21,7 +21,7 @@ export default function ProductModal({ p, onClose }) {
   }, [onClose])
   // A flavour can have its own photo via p.flavourImg; otherwise the main product image is used
   const art = { ...p, img: (p.flavourImg && p.flavourImg[flavour]) || p.img }
-  const unavailable = p.soon || isFlavourOutOfStock(p, flavour)
+  const unavailable = p.soon || isUnavailableInCurrency(p, code) || isFlavourOutOfStock(p, flavour, code)
   const msg = unavailable
     ? `Hi Austenite, please let me know when ${p.name} ${p.size}${flavour ? ' (' + flavour + ')' : ''} is available.`
     : `Hi Austenite, I'd like to order ${qty} x ${p.name} ${p.size}${flavour ? ' (' + flavour + ')' : ''}.`
@@ -63,13 +63,14 @@ export default function ProductModal({ p, onClose }) {
             <div className="modal-opt">
               <p className="section-kicker">{p.optionLabel || 'Flavour'}</p>
               <div className="chips">{p.flavours.map((f) => (
-                <button key={f} type="button" disabled={isFlavourOutOfStock(p, f)} className={'chip' + (f === flavour ? ' on' : '')} onClick={() => setFlavour(f)}>{f}{isFlavourOutOfStock(p, f) ? ' (out of stock)' : ''}</button>
+                <button key={f} type="button" disabled={isFlavourOutOfStock(p, f, code)} className={'chip' + (f === flavour ? ' on' : '')} onClick={() => setFlavour(f)}>{f}{isFlavourOutOfStock(p, f, code) ? ' (out of stock)' : ''}</button>
               ))}</div>
             </div>
           )}
+          {p.bundle && code === 'LKR' && <p className="muted">{p.bundle.quantity} for {formatPrice(p.bundle.price, code)}</p>}
           <div className="qty">
             <button onClick={() => setQty(Math.max(1, qty - 1))} aria-label="Decrease quantity">-</button><span>{qty}</span><button onClick={() => setQty(qty + 1)} aria-label="Increase quantity">+</button>
-            <b className="price">{p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice * qty, code)}</del>}{formatPrice(productPrice(p, code) * qty, code)}</b>
+            <b className="price">{p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice * qty, code)}</del>}{formatPrice(productTotal(p, qty, code), code)}</b>
           </div>
           {!unavailable && (
             <>

@@ -20,6 +20,14 @@ export function productPrice(p, currencyCode) {
   return p.gbp ?? p.price * CURRENCIES.GBP.rateFromLkr
 }
 
+// Bundle offers apply in LKR, with any remaining units at the regular price.
+export function productTotal(p, quantity, currencyCode) {
+  if (currencyCode === 'LKR' && p.bundle) {
+    return Math.floor(quantity / p.bundle.quantity) * p.bundle.price + (quantity % p.bundle.quantity) * p.price
+  }
+  return productPrice(p, currencyCode) * quantity
+}
+
 // `amount` is already in the currency's own units (see productPrice)
 export function formatPrice(amount, currencyCode) {
   const currency = CURRENCIES[currencyCode] || CURRENCIES.GBP

@@ -4,7 +4,7 @@ import Tub from './Tub.jsx'
 import { formatPrice, productPrice, useCurrency } from '../currency.js'
 import { useCart } from '../cart.js'
 import { ShoppingCart } from 'lucide-react'
-import { isFlavourOutOfStock } from '../data/products.js'
+import { isFlavourOutOfStock, isUnavailableInCurrency } from '../data/products.js'
 
 const REST_MS = 450 // cursor must stay still this long before the preview shows
 const MOVE_PX = 6 // movement smaller than this still counts as "still"
@@ -42,7 +42,8 @@ export default function ProductCard({ p, onOpen }) {
     }
   }
   const reset = (e) => { e.currentTarget.style.transform = ''; hide() }
-  const firstAvailableFlavour = p.flavours.find((flavour) => !isFlavourOutOfStock(p, flavour)) || ''
+  const firstAvailableFlavour = p.flavours.find((flavour) => !isFlavourOutOfStock(p, flavour, code)) || ''
+  const unavailable = p.outOfStock || isUnavailableInCurrency(p, code)
   const optionName = p.optionLabel === 'Color' ? 'color' : 'flavour'
 
   return (
@@ -58,7 +59,7 @@ export default function ProductCard({ p, onOpen }) {
       onKeyDown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); hide(); onOpen(p) } }}
       tabIndex="0"
     >
-      {(p.soon || p.outOfStock) && <span className={`soon-badge${p.outOfStock ? ' out-of-stock-badge' : ''}`}>{p.outOfStock ? 'Out of stock' : 'Coming soon'}</span>}
+      {(p.soon || unavailable) && <span className={`soon-badge${unavailable ? ' out-of-stock-badge' : ''}`}>{unavailable ? 'Out of stock' : 'Coming soon'}</span>}
       <Tub p={p} />
       <h3 itemProp="name">{p.name}</h3>
       <p className="muted">{p.size}</p>
@@ -70,13 +71,14 @@ export default function ProductCard({ p, onOpen }) {
       <p className="price" itemProp="offers" itemScope itemType="https://schema.org/Offer">
         <meta itemProp="priceCurrency" content={code} />
         <meta itemProp="price" content={String(productPrice(p, code))} />
-        <meta itemProp="availability" content={`https://schema.org/${p.outOfStock ? 'OutOfStock' : p.soon ? 'PreOrder' : 'InStock'}`} />
+        <meta itemProp="availability" content={`https://schema.org/${unavailable ? 'OutOfStock' : p.soon ? 'PreOrder' : 'InStock'}`} />
         <meta itemProp="url" content={`https://austenitesupplements.uk/shop#${p.id}`} />
-        {p.originalPrice && code === 'LKR' && <span className="offer-label">Offer</span>}
+        {(p.originalPrice || p.bundle) && code === 'LKR' && <span className="offer-label">Offer</span>}
         {p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice, code)}</del>}
         <span className="current-price">{formatPrice(productPrice(p, code), code)}</span>
       </p>
-      {!p.soon && !p.outOfStock && firstAvailableFlavour !== undefined && <button type="button" className="card-add" onClick={(event) => { event.stopPropagation(); addItem(p.id, firstAvailableFlavour, 1); setAdded(true); openCart(); setTimeout(() => setAdded(false), 1200) }}><ShoppingCart size={15} aria-hidden="true" /> {added ? 'Added' : 'Add to cart'}</button>}
+      {p.bundle && code === 'LKR' && <p className="muted">{p.bundle.quantity} for {formatPrice(p.bundle.price, code)}</p>}
+      {!p.soon && !unavailable && firstAvailableFlavour !== undefined && <button type="button" className="card-add" onClick={(event) => { event.stopPropagation(); addItem(p.id, firstAvailableFlavour, 1); setAdded(true); openCart(); setTimeout(() => setAdded(false), 1200) }}><ShoppingCart size={15} aria-hidden="true" /> {added ? 'Added' : 'Add to cart'}</button>}
       {pop && createPortal(
         <div className="peek" role="tooltip" style={{ left: pop.left, top: pop.top, width: POP_W }}>
           <p className="muted">{p.cat}</p>
