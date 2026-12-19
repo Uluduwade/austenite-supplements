@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ProductGrid from '../components/ProductGrid.jsx'
 import Tub from '../components/Tub.jsx'
-import { Dumbbell, Zap, Leaf, Flame, ShoppingBag, ShieldCheck, Plane, MessageCircle, BadgeCheck, MousePointerClick, PackageCheck } from 'lucide-react'
+import { Dumbbell, Zap, Leaf, Flame, ShoppingBag, ShieldCheck, Plane, MessageCircle, BadgeCheck, MousePointerClick, PackageCheck, TreePine, Gift, Snowflake } from 'lucide-react'
 import { products } from '../data/products.js'
 import { useCurrency } from '../currency.js'
 
@@ -60,6 +60,23 @@ export default function Home() {
         </div>
       </section>
       <div className="marquee"><div>{[...products, ...products].map((p, n) => <span key={n}>{p.name}</span>)}</div></div>
+      {code === 'LKR' && (
+        <section className="sec seasonal-offers" aria-labelledby="seasonal-offers-title">
+          <div className="seasonal-decor" aria-hidden="true">
+            <TreePine className="seasonal-tree" strokeWidth={1} />
+            <Gift className="seasonal-gift" strokeWidth={1} />
+            <Snowflake className="seasonal-snowflake" strokeWidth={1} />
+          </div>
+          <div className="seasonal-offers-inner">
+            <div className="seasonal-offers-heading">
+              <p className="seasonal-kicker">A little something for the season</p>
+              <h2 id="seasonal-offers-title">Seasonal offers</h2>
+              <p>Stock up on your favourites for less this festive season.</p>
+            </div>
+            <ProductGrid items={products.filter((p) => ['bodyfuel-creatine-gummies', 'unflavoured-250'].includes(p.id))} />
+          </div>
+        </section>
+      )}
       <section className="sec">
         <p className="section-kicker">Shop by goal</p>
         <h2>Find your fuel</h2>
