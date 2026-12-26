@@ -1,10 +1,15 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import ProductModal from '../components/ProductModal.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import { products, CATEGORIES } from '../data/products.js'
 import { productPrice, useCurrency } from '../currency.js'
 export default function Shop() {
   const { code } = useCurrency()
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const selected = id && products.find((p) => p.id === id)
+  const selectedProduct = selected && code === 'GBP' && selected.id === 'critical-whey' ? { ...selected, outOfStock: false } : selected
   const [params, setParams] = useSearchParams()
   const [cat, setCat] = useState(() => (CATEGORIES.includes(params.get('cat')) ? params.get('cat') : 'All'))
   const [sort, setSort] = useState('default')
@@ -39,6 +44,8 @@ export default function Shop() {
         </p>
       )}
       <ProductGrid items={items} />
+      {id && !selectedProduct && <p role="status">Product not found.</p>}
+      {selectedProduct && <ProductModal key={selectedProduct.id} p={selectedProduct} onClose={() => navigate(`/shop${window.location.search}`, { replace: true })} />}
     </section>
   )
 }

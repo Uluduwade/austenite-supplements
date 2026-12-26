@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
-import Shop from './pages/Shop.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
-import Privacy from './pages/Privacy.jsx'
-import Cart from './pages/Cart.jsx'
-import GhostCursor from './components/GhostCursor.jsx'
-import PatternWaves from './components/PatternWaves.jsx'
+const Shop = lazy(() => import('./pages/Shop.jsx'))
+const About = lazy(() => import('./pages/About.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const Privacy = lazy(() => import('./pages/Privacy.jsx'))
+const Cart = lazy(() => import('./pages/Cart.jsx'))
+const GhostCursor = lazy(() => import('./components/GhostCursor.jsx'))
+const PatternWaves = lazy(() => import('./components/PatternWaves.jsx'))
 import CartDrawer from './components/CartDrawer.jsx'
 import SEO from './components/SEO.jsx'
 import { products } from './data/products.js'
@@ -17,6 +17,19 @@ import { Analytics } from '@vercel/analytics/react'
 
 export default function App() {
   const { pathname } = useLocation()
+  const [effectsReady, setEffectsReady] = useState(false)
+
+  useEffect(() => {
+    const activate = () => setEffectsReady(true)
+    window.addEventListener('pointermove', activate, { once: true, passive: true })
+    window.addEventListener('scroll', activate, { once: true, passive: true })
+    window.addEventListener('keydown', activate, { once: true })
+    return () => {
+      window.removeEventListener('pointermove', activate)
+      window.removeEventListener('scroll', activate)
+      window.removeEventListener('keydown', activate)
+    }
+  }, [])
   const [mobileViewport, setMobileViewport] = useState(() => (
     typeof window !== 'undefined' && window.matchMedia('(max-width: 820px)').matches
   ))
@@ -38,8 +51,8 @@ export default function App() {
   }, [pathname])
   return (
     <>
-      {!mobileViewport && (
-        <>
+      {!mobileViewport && effectsReady && (
+        <Suspense fallback={null}>
           <PatternWaves
             preset="silk"
             pattern="line"
@@ -70,21 +83,24 @@ export default function App() {
             targetPixels={260000}
             zIndex={30}
           />
-        </>
+        </Suspense>
       )}
       <Navbar />
       <CartDrawer />
       <SEO pathname={pathname} products={products} />
       <main>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/shop/:id" element={<Shop />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<Home />} />
         </Routes>
+        </Suspense>
       </main>
       <Footer />
       <Analytics />

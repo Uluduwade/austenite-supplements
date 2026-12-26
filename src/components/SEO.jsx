@@ -1,4 +1,6 @@
 import { useEffect } from 'react'
+import { productPrice, useCurrency } from '../currency.js'
+import { isUnavailableInCurrency } from '../data/products.js'
 
 const SITE_URL = 'https://austenitesupplements.uk'
 
@@ -51,9 +53,12 @@ function setProperty(property, content) {
 }
 
 export default function SEO({ pathname, products = [] }) {
+  const { code } = useCurrency()
   useEffect(() => {
     const path = pathname === '/' ? '/' : pathname.replace(/\/$/, '')
-    const meta = pageMeta[path] || pageMeta['/']
+    const productId = path.startsWith('/shop/') ? path.slice('/shop/'.length) : null
+    const product = productId ? products.find((item) => item.id === productId) : null
+    const meta = product ? { title: `${product.name} ${product.size} | Austenite Supplements`, description: product.desc } : productId ? { title: 'Product not found | Austenite Supplements', description: 'Browse our range of supplements.', noindex: true } : pageMeta[path] || pageMeta['/']
     const canonical = SITE_URL + (path === '/' ? '/' : path)
 
     document.title = meta.title
@@ -61,7 +66,8 @@ export default function SEO({ pathname, products = [] }) {
     setMeta('robots', meta.noindex ? 'noindex, nofollow' : 'index, follow')
     setProperty('og:title', meta.title)
     setProperty('og:description', meta.description)
-    setProperty('og:type', 'website')
+    setProperty('og:type', product ? 'product' : 'website')
+    setProperty('og:image', product ? `${SITE_URL}${product.img}` : `${SITE_URL}/logo.png`)
     setProperty('og:url', canonical)
     setProperty('og:site_name', 'Austenite Supplements')
     setProperty('twitter:card', 'summary')
@@ -79,74 +85,37 @@ export default function SEO({ pathname, products = [] }) {
     const script = document.createElement('script')
     script.id = 'seo-jsonld'
     script.type = 'application/ld+json'
-    const productItems = products.map((product, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      item: {
-        '@type': 'Product',
-        '@id': `${SITE_URL}/shop#${product.id}`,
-        name: product.name,
-        image: [`${SITE_URL}${product.img}`],
-        description: product.desc,
-        category: product.cat,
-        brand: { '@type': 'Brand', name: 'Applied Nutrition' },
-        offers: {
-          '@type': 'Offer',
-          url: `${SITE_URL}/shop#${product.id}`,
-          priceCurrency: 'GBP',
-          price: String(product.gbp ?? product.price / 400),
-          availability: `https://schema.org/${product.outOfStock ? 'OutOfStock' : product.soon ? 'PreOrder' : 'InStock'}`,
-        },
-      },
-    }))
-    const structuredData = products.length > 0 ? {
+    const structuredData = product ? {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'CollectionPage',
-          name: meta.title,
-          description: meta.description,
-          url: canonical,
-          mainEntity: { '@id': `${SITE_URL}/shop#product-list` },
-        },
-        {
-          '@type': 'ItemList',
-          '@id': `${SITE_URL}/shop#product-list`,
-          itemListElement: productItems,
-        },
-      ],
+      '@type': 'Product',
+      '@id': canonical,
+      name: product.name,
+      image: [`${SITE_URL}${product.img}`],
+      description: product.desc,
+      category: product.cat,
+      brand: { '@type': 'Brand', name: 'Applied Nutrition' },
+      offers: {
+        '@type': 'Offer',
+        url: canonical,
+        priceCurrency: code,
+        price: String(productPrice(product, code)),
+        availability: `https://schema.org/${isUnavailableInCurrency(product, code) || (product.outOfStock && !(code === 'GBP' && product.id === 'critical-whey')) ? 'OutOfStock' : product.soon ? 'PreOrder' : 'InStock'}`,
+      },
+    } : path === '/shop' ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      itemListElement: products.map((item, index) => ({
+        '@type': 'ListItem', position: index + 1, url: `${SITE_URL}/shop/${item.id}`,
+      })),
     } : {
       '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Organization',
-          '@id': `${SITE_URL}/#organization`,
-          name: 'Austenite Supplements',
-          alternateName: 'Austenite Applied Nutrition Sri Lanka',
-          url: SITE_URL,
-          logo: `${SITE_URL}/logo.jpeg`,
-          description: 'Supplier of authentic UK-imported Applied Nutrition supplements in Sri Lanka.',
-          areaServed: [
-            { '@type': 'Country', name: 'Sri Lanka' },
-            { '@type': 'Country', name: 'United Kingdom' },
-          ],
-          sameAs: [
-            'https://www.instagram.com/ganithmalage/',
-            'https://www.tiktok.com/@ganith_malage',
-          ],
-        },
-        {
-          '@type': 'WebSite',
-          '@id': `${SITE_URL}/#website`,
-          name: 'Austenite Supplements',
-          url: SITE_URL,
-          publisher: { '@id': `${SITE_URL}/#organization` },
-        },
-      ],
+      '@type': 'WebSite',
+      name: 'Austenite Supplements',
+      url: SITE_URL,
     }
     script.textContent = JSON.stringify(structuredData)
     document.head.appendChild(script)
-  }, [pathname, products])
+  }, [pathname, products, code])
 
   return null
 }

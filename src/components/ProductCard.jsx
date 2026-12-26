@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import { Link } from 'react-router-dom'
 import Tub from './Tub.jsx'
 import { formatPrice, productPrice, useCurrency } from '../currency.js'
 import { useCart } from '../cart.js'
@@ -61,7 +62,7 @@ export default function ProductCard({ p, onOpen }) {
     >
       {(p.soon || unavailable) && <span className={`soon-badge${unavailable ? ' out-of-stock-badge' : ''}`}>{unavailable ? 'Out of stock' : 'Coming soon'}</span>}
       <Tub p={p} />
-      <h3 itemProp="name">{p.name}</h3>
+      <h3 itemProp="name"><Link to={`/shop/${p.id}`} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>{p.name}</Link></h3>
       <p className="muted">{p.size}</p>
       {p.flavours.length > 0 && <p className="muted">{p.flavours.length} {optionName}{p.flavours.length > 1 ? 's' : ''}</p>}
       {p.img && <meta itemProp="image" content={`https://austenitesupplements.uk${p.img}`} />}
@@ -72,7 +73,7 @@ export default function ProductCard({ p, onOpen }) {
         <meta itemProp="priceCurrency" content={code} />
         <meta itemProp="price" content={String(productPrice(p, code))} />
         <meta itemProp="availability" content={`https://schema.org/${unavailable ? 'OutOfStock' : p.soon ? 'PreOrder' : 'InStock'}`} />
-        <meta itemProp="url" content={`https://austenitesupplements.uk/shop#${p.id}`} />
+        <meta itemProp="url" content={`https://austenitesupplements.uk/shop/${p.id}`} />
         {(p.originalPrice || p.bundle) && code === 'LKR' && <span className="offer-label">Offer</span>}
         {p.originalPrice && code === 'LKR' && <del className="original-price">{formatPrice(p.originalPrice, code)}</del>}
         <span className="current-price">{formatPrice(productPrice(p, code), code)}</span>

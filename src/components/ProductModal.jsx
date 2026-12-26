@@ -26,8 +26,7 @@ export default function ProductModal({ p, onClose }) {
     ? `Hi Austenite, please let me know when ${p.name} ${p.size}${flavour ? ' (' + flavour + ')' : ''} is available.`
     : `Hi Austenite, I'd like to order ${qty} x ${p.name} ${p.size}${flavour ? ' (' + flavour + ')' : ''}.`
   // Portal to <body> so the popup escapes <main>'s stacking context and sits above the sticky navbar
-  return createPortal(
-    <div className="overlay" onClick={onClose}>
+  const content = (
       <div className="modal" role="dialog" aria-modal="true" aria-label={p.name} onClick={(e) => e.stopPropagation()}>
         <button className="x" onClick={onClose} aria-label="Close"><X size={16} aria-hidden="true" /></button>
         <div className="modal-art">
@@ -84,7 +83,6 @@ export default function ProductModal({ p, onClose }) {
           </div>
         </div>
       </div>
-    </div>,
-    document.body
   )
+  return createPortal(<div className="overlay" onClick={onClose}>{content}</div>, document.body)
 }
